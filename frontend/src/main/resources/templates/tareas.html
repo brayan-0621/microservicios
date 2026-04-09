@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Tareas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-4">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Mis tareas</h2>
+
+        <form action="/logout" method="post">
+            <button class="btn btn-danger">Cerrar sesión</button>
+        </form>
+    </div>
+
+    <!-- Formulario -->
+    <form action="/tareas" method="post" class="mb-3 d-flex">
+        <input class="form-control me-2" name="titulo" placeholder="Nueva tarea">
+        <button class="btn btn-primary">Agregar</button>
+    </form>
+
+    <!-- Lista -->
+    <ul class="list-group">
+        <li class="list-group-item d-flex justify-content-between align-items-center"
+            th:each="t : ${tareas}">
+
+            <span th:text="${t.titulo}"
+                  th:classappend="${t.completado} ? 'text-decoration-line-through text-muted' : ''">
+            </span>
+
+            <form th:action="@{/toggle/{id}(id=${t.id})}" method="post">
+                <button class="btn btn-sm"
+                        th:classappend="${t.completado} ? 'btn-success' : 'btn-warning'"
+                        th:text="${t.completado ? 'Hecho' : 'Pendiente'}">
+                </button>
+            </form>
+
+        </li>
+    </ul>
+
+</div>
+
+</body>
+</html>
